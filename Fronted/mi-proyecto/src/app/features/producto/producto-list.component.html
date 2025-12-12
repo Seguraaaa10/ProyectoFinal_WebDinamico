@@ -1,0 +1,110 @@
+<div style="padding: 20px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Productos</h2>
+    <button mat-raised-button color="primary" (click)="openForm()">
+      <mat-icon>add</mat-icon> Nuevo Producto
+    </button>
+  </div>
+
+  <div class="filtros-container">
+    <mat-form-field appearance="outline" class="filtro-campo">
+      <mat-label>Buscar producto</mat-label>
+      <input matInput [(ngModel)]="filtro" (ngModelChange)="aplicarFiltros()" placeholder="Nombre, descripción...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filtro-campo">
+      <mat-label>Categoría</mat-label>
+      <mat-select [(ngModel)]="categoriaFiltro" (ngModelChange)="aplicarFiltros()">
+        <mat-option [value]="null">Todas</mat-option>
+        <mat-option *ngFor="let cat of categorias" [value]="cat.id">
+          {{ cat.nombre }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filtro-campo-small">
+      <mat-label>Precio mínimo</mat-label>
+      <input matInput type="number" [(ngModel)]="precioMin" (ngModelChange)="aplicarFiltros()">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filtro-campo-small">
+      <mat-label>Precio máximo</mat-label>
+      <input matInput type="number" [(ngModel)]="precioMax" (ngModelChange)="aplicarFiltros()">
+    </mat-form-field>
+
+    <div class="filtro-checkbox">
+      <label>
+        <input type="checkbox" [(ngModel)]="stockBajo" (ngModelChange)="aplicarFiltros()">
+        Solo stock bajo
+      </label>
+    </div>
+
+    <button mat-stroked-button (click)="limpiarFiltros()" class="btn-limpiar">
+      <mat-icon>clear</mat-icon> Limpiar
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="productosPaginados" class="mat-elevation-z8" style="width: 100%;">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let p">{{ p.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let p">{{ p.nombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="descripcion">
+      <th mat-header-cell *matHeaderCellDef>Descripción</th>
+      <td mat-cell *matCellDef="let p">{{ p.descripcion }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="precio">
+      <th mat-header-cell *matHeaderCellDef>Precio</th>
+      <td mat-cell *matCellDef="let p">{{ p.precio | currency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="stockActual">
+      <th mat-header-cell *matHeaderCellDef>Stock</th>
+      <td mat-cell *matCellDef="let p">
+        <span [style.color]="p.stockActual < 10 ? 'red' : 'black'">
+          {{ p.stockActual }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="categoria">
+      <th mat-header-cell *matHeaderCellDef>Categoría</th>
+      <td mat-cell *matCellDef="let p">{{ p.categoria?.nombre || '-' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let p">
+        <button mat-icon-button color="primary" (click)="openForm(p)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="eliminar(p.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator 
+    [length]="totalItems"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    (page)="onPageChange($event)"
+    showFirstLastButtons>
+  </mat-paginator>
+
+  <p *ngIf="productosFiltrados.length === 0" style="text-align: center; margin-top: 20px; color: #666;">
+    No hay productos que coincidan con los filtros aplicados.
+  </p>
+</div>

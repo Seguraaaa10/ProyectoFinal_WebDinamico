@@ -1,0 +1,33 @@
+<div class="layout">
+  <nav class="navbar">
+    <h2 class="logo">Inventario</h2>
+
+    <div class="menu-container">
+      <a routerLink="/dashboard" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/categoria" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">category</span>
+        <span>Categorias</span>
+      </a>
+
+      <a routerLink="/producto" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">shopping_cart</span>
+        <span>Productos</span>
+      </a>
+
+      <a routerLink="/stock" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">inventory_2</span>
+        <span>Stock</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="content-card">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

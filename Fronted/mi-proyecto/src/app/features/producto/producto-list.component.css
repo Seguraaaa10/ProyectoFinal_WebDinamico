@@ -1,0 +1,50 @@
+.filtros-container {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr auto auto;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 25px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.filtro-campo {
+  width: 100%;
+}
+
+.filtro-campo-small {
+  width: 100%;
+}
+
+.filtro-checkbox {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.filtro-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+}
+
+.filtro-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.btn-limpiar {
+  white-space: nowrap;
+  height: 40px;
+}
+
+@media (max-width: 1200px) {
+  .filtros-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}

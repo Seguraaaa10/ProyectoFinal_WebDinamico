@@ -1,0 +1,15 @@
+h2 {
+  margin: 16px 0;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.no-data {
+  margin-top: 20px;
+  color: gray;
+  font-style: italic;
+}
